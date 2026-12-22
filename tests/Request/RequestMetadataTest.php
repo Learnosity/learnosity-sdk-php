@@ -110,7 +110,6 @@ class RequestMetadataTest extends AbstractTestCase
         $remote = new Remote();
         $reflection = new \ReflectionClass($remote);
         $method = $reflection->getMethod('addMetadataHeaders');
-        $method->setAccessible(true);
 
         // Create Data API request data with metadata
         $requestData = [
@@ -153,7 +152,6 @@ class RequestMetadataTest extends AbstractTestCase
         $remote = new Remote();
         $reflection = new \ReflectionClass($remote);
         $method = $reflection->getMethod('addMetadataHeaders');
-        $method->setAccessible(true);
 
         // Create non-Data API request data (missing 'request' and 'security' keys)
         $requestData = ['some' => 'data'];
