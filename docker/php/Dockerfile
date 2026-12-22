@@ -1,6 +1,6 @@
-ARG PHP_VERSION=8.3
-ARG DEBIAN_VERSION=bookworm
-ARG COMPOSER_VERSION=2.7.6
+# Versions are passed in by the Makefile (SUPPORTED_PHP_VERSIONS) via docker-compose.yml
+ARG PHP_VERSION
+ARG DEBIAN_VERSION
 
 FROM php:${PHP_VERSION}-fpm-${DEBIAN_VERSION}
 

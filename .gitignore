@@ -1,7 +1,5 @@
 .DS_Store
-tests/junit.xml
-tests/coverage/
-tests/coverage.xml
+/reports/
 /vendor/
 learnosity_sdk-*
 composer.lock
