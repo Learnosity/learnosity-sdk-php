@@ -7,6 +7,14 @@ and this project adheres to [Semantic
 Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- `make lint` and the test targets now run in a `php:<version>-cli` Docker container (set `LRN_SDK_NO_DOCKER=1` to use the local PHP)
+- `SUPPORTED_PHP_VERSIONS` in the Makefile is now the single list of supported PHP versions; CI tests every version in it
+- Test and coverage output moved from `tests/` to `reports/`
+- Request-building tests that need no network moved from the integration suite to the unit suite
+
+### Added
+- `make test-matrix`, `make deprecation-report`, `make check-php-versions` and `make print-supported-php-versions`
 
 ## [v1.2.1] - 2026-02-04
 ### Changed

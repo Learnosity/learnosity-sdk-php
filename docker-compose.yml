@@ -28,9 +28,8 @@ services:
       context: .
       dockerfile: docker/php/Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.3}
-        DEBIAN_VERSION: ${DEBIAN_VERSION:-bookworm}
-        COMPOSER_VERSION: ${COMPOSER_VERSION:-2.7.6}
+        PHP_VERSION: ${PHP_VERSION:?run via make, which sets PHP_VERSION}
+        DEBIAN_VERSION: ${DEBIAN_VERSION:?run via make, which sets DEBIAN_VERSION}
     volumes:
       - .:/var/www/html
     environment:
