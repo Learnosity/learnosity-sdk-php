@@ -1,9 +1,9 @@
 #####
 # Pull Request workflow triggers on pushes to, or pull requests against, main
 # Jobs performed:
-# 1. Lint
-# 2. Unit test
-# 3. Integration tests
+# 1. Check PHP version declarations agree
+# 2. Lint and unit tests on every version in the Makefile's SUPPORTED_PHP_VERSIONS
+# 3. Integration tests against the live APIs (not blocking)
 #####
 name: Tests
 on:
@@ -16,17 +16,43 @@ on:
       - master
 
 jobs:
-  run_tests:
+  php_versions:
     runs-on: ubuntu-latest
-    name: Lint & Tests
+    name: PHP versions
+    outputs:
+      versions: ${{ steps.versions.outputs.versions }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          submodules: recursive
-      - name: Run Lint Checks
-        run: make lint
-      - name: Run Python Tests
-        run: make test-unit
-      - name: Run Integration Test
+        uses: actions/checkout@v4
+      - name: Check composer.json matches SUPPORTED_PHP_VERSIONS
+        run: make check-php-versions
+      - name: Read SUPPORTED_PHP_VERSIONS
+        id: versions
+        run: echo "versions=$(make --no-print-directory print-supported-php-versions)" >> "$GITHUB_OUTPUT"
+
+  lint_unit:
+    needs: php_versions
+    runs-on: ubuntu-latest
+    name: Lint & unit tests (PHP ${{ matrix.php }})
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ${{ fromJSON(needs.php_versions.outputs.versions) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Lint
+        run: make lint PHP_VERSION=${{ matrix.php }}
+      - name: Unit tests
+        run: make test-unit PHP_VERSION=${{ matrix.php }}
+
+  integration:
+    runs-on: ubuntu-latest
+    name: Integration tests
+    # Calls the live Learnosity APIs, so an outage there shouldn't block PRs
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Integration tests
         run: make test-integration-env
